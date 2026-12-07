@@ -59,7 +59,7 @@ export default function SearchScreen() {
             try{
                 dispatch({type: "FETCH_REQUEST"});
                 const {data} = await axios.get(
-                    `${process.env.REACT_APP_PRODUCT_URL}/api/search?page=${page}&query=${query}&category=${category}&price=${price}&order=${order}&rating=${rating}`
+                    `${process.env.REACT_APP_PRODUCT_URL}/api/search/embedded-search?q=${query}&page=${page}&category=${category}&price=${price}&order=${order}&rating=${rating}`
                 )
                 dispatch({type: "FETCH_SUCCESS", payload: data});
 
