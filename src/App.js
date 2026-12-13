@@ -1,6 +1,7 @@
 ﻿// import logo from './logo.svg';
 import "./App.css";
 import { toast, ToastContainer } from "react-toastify";
+import { Helmet } from "react-helmet-async";
 import "react-toastify/dist/ReactToastify.css";
 import HomeScreen from "./screens/HomeScreen";
 import ProductScreen from "./screens/ProductScreen";
@@ -62,6 +63,8 @@ function App() {
   return (
     <BrowserRouter>
       <div className="App site-container">
+        {/* Used on pages that don't set their own title, so the tab never keeps a stale one. */}
+        <Helmet defaultTitle="Bluesdare" />
         <ToastContainer position="bottom-center" limit={1} />
         <header className="App-header">
           <Navbar className="navbar-green" expand>

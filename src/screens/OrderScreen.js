@@ -100,7 +100,7 @@ export default function OrderScreen() {
   return (
     <div>
       <Helmet>
-        <title>Order: {id}</title>
+        <title>{`Order: ${id}`}</title>
       </Helmet>
 
       {loading ?  <div className="loading"><LoadingBox/></div>   

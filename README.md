@@ -54,8 +54,13 @@ Theme values (colours, radii, shadows) are CSS variables at the top of `src/App.
 992px (tablet) and 768px (phone), plus a small-phone tweak at 380px. Animations turn off when the
 user's system asks for reduced motion.
 
-## Known issues
+## Admin access and page titles
 
-- **The admin menu doesn't show.** The app checks `userInfo.isAdmin`, but the user service's sign-in
-  response sends `role`, not `isAdmin`. See the ecom-user-be README.
-- The browser tab title is set per page with `react-helmet-async`. The default title is "Bluesdare".
+- **Admin menu.** The user service's sign-in response sends `role` (`USER` / `ADMIN`). `src/Store.js`
+  turns it into `userInfo.isAdmin` on sign-in, sign-up, profile update and page reload, and the navbar and
+  `AdminRoute` check that flag. New accounts are always `USER`, so the first admin has to be promoted in
+  the database. The flag only controls what the UI shows: the backend doesn't enforce roles yet (see the
+  ecom-user-be README).
+- **Tab titles.** Each page sets its own title with `react-helmet-async`. `App.js` sets a default of
+  "Bluesdare", which is used on pages that don't set one, so the tab never keeps a stale title from the
+  previous page.
