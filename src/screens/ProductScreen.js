@@ -6,7 +6,7 @@ import Badge from "react-bootstrap/Badge"
 import Button from "react-bootstrap/Button"
 import axios from "axios";
 import { useEffect, useReducer } from "react";
-import {useNavigate, useParams} from "react-router-dom";
+import {useParams} from "react-router-dom";
 import { ListGroup } from "react-bootstrap";
 import Rating from "../components/Rating";
 import Card from "react-bootstrap/Card";
@@ -18,7 +18,6 @@ import { useContext } from "react"
 import { Store } from "../Store"
 
 function ProductScreen(){
-  const navigate = useNavigate();
     const {id} = useParams();
     const reducer = (state, action) => {
         switch (action.type) {
@@ -65,7 +64,6 @@ const addToCartHandler = async() => {
   }
 
   ctxDispatch({type: 'CART_ADD_ITEM', payload: {...product, quantity}})
-  navigate('/cart');
 }
 
 return(

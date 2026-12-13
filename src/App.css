@@ -277,7 +277,7 @@ main {
 
 .homeScreen-card-img-wrap {
   position: relative;
-  overflow: hidden;
+  overflow: visible; /* allow the ADD pill to overhang the image edge */
   min-height: 180px;
   background: var(--surface);
 }
@@ -315,10 +315,11 @@ main {
 }
 
 /* Blinkit-style pill "ADD" button anchored to the image */
-.btn-add-pill {
+.product-card .btn-add-pill {
   position: absolute;
   right: 0.6rem;
   bottom: -0.9rem;
+  z-index: 2; /* keep above the zooming image */
   background: var(--white);
   border: 1.5px solid var(--primary);
   color: var(--primary) !important;
@@ -332,16 +333,137 @@ main {
   transition: var(--transition);
 }
 
-.btn-add-pill:hover {
+.product-card .btn-add-pill:hover,
+.product-card .btn-add-pill:focus {
   background: var(--primary);
+  border-color: var(--primary);
   color: var(--white) !important;
+  transform: none;
 }
 
-.btn-add-pill:disabled {
+.product-card .btn-add-pill:disabled {
   background: var(--white);
   border-color: var(--border);
   color: var(--text-muted) !important;
   opacity: 1;
+}
+
+/* Quantity stepper shown on the card once an item is in the cart */
+.qty-stepper {
+  position: absolute;
+  right: 0.6rem;
+  bottom: -0.9rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  background: var(--primary);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.qty-stepper button {
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+}
+
+.qty-stepper button:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.qty-stepper button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.qty-stepper span {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.8rem;
+  min-width: 1.2rem;
+  text-align: center;
+}
+
+/* ========================
+   FLOATING CART BAR
+======================== */
+.floating-cart-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  z-index: 1050;
+  width: min(420px, calc(100vw - 2rem));
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  text-align: left;
+  cursor: pointer;
+  animation: fcb-slide-up 0.25s ease-out;
+  transition: var(--transition);
+}
+
+.floating-cart-bar:hover {
+  background: var(--primary-dark);
+}
+
+.fcb-thumbs {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.fcb-thumbs img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid var(--white);
+  background: var(--white);
+}
+
+.fcb-thumbs img + img {
+  margin-left: -12px;
+}
+
+.fcb-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  flex: 1;
+  min-width: 0;
+}
+
+.fcb-count {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.fcb-total {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.fcb-cta {
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+@keyframes fcb-slide-up {
+  from { transform: translate(-50%, 120%); opacity: 0; }
+  to   { transform: translate(-50%, 0); opacity: 1; }
 }
 
 /* ========================

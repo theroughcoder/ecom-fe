@@ -27,6 +27,7 @@ import { getError } from "./utils";
 import axios from "axios";
 import SearchBox from "./components/SearchBox";
 import NotificationBell from "./components/NotificationBell";
+import FloatingCartBar from "./components/FloatingCartBar";
 import SearchScreen from "./screens/SearchScreen";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardScreen from "./screens/DashboardScreen";
@@ -214,6 +215,7 @@ function App() {
             </Routes>
           </Container>
         </main>
+        <FloatingCartBar />
         <footer>
           <div className="text-center">All rights reserved</div>
         </footer>
