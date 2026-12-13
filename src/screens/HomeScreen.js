@@ -2,7 +2,6 @@
 import logger from "use-reducer-logger";
 // import data from '../data'
 import axios from "axios";
-import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import { Link } from "react-router-dom";
@@ -80,25 +79,20 @@ function HomeScreen() {
 
       <p className="featured">Featured Products</p>
 
-      <div className="container">
-        {loading ? (
-          <div className="loading"><LoadingBox/></div>   
-        ) : error ? (
-          <MessageBox variant= "danger">{error}</MessageBox>
-        ) : (
-          <Container>
-            <Row>
-              {products.map((value) => {
-                return (
-                  <Col key={value.slug} sm={12} md={4} lg={3} className="mb-4">
-                    <Product product={value} />
-                  </Col>
-                );
-              })} 
-            </Row>
-          </Container>
-        )}
-      </div>
+      {loading ? (
+        <div className="loading"><LoadingBox/></div>
+      ) : error ? (
+        <MessageBox variant="danger">{error}</MessageBox>
+      ) : (
+        // 2 cards per row on phones, 3 on tablets, 4–5 on desktop.
+        <Row xs={2} sm={3} lg={4} xl={5} className="product-grid g-3 g-md-4">
+          {products.map((value) => (
+            <Col key={value.slug}>
+              <Product product={value} />
+            </Col>
+          ))}
+        </Row>
+      )}
     </>
   );
 }

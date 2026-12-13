@@ -10,7 +10,7 @@ export default function SearchBox() {
         navigate( query? `/search/?query=${query}` : '/search')
     }
   return (
-    <Form className='blinkit-search-form d-flex me-auto' onSubmit={submitHandler}>
+    <Form className='blinkit-search-form w-100' onSubmit={submitHandler}>
         <InputGroup>
             <FormControl type="text"
             name="q"

@@ -61,37 +61,34 @@ function App() {
   }, []);
   return (
     <BrowserRouter>
-      <div
-        className={
-          sidebarIsOpen
-            ? "App site-container active-cont "
-            : "App site-container "
-        }
-      >
+      <div className="App site-container">
         <ToastContainer position="bottom-center" limit={1} />
         <header className="App-header">
-          <Navbar className="navbar-green" variant="dark" expand="lg">
-            <Container>
-            <Nav className="me-auto ">
-
-              <Button
-                variant="dark"
-                onClick={() => setSidebarIsOpen(!sidebarIsOpen)}
-              >
-                <i className="fas fa-bars" />
-              </Button>
-              <LinkContainer to="/">
-                <Navbar.Brand>
-                  <i className="fas fa-bolt brand-bolt" /> Bluesdare
-                </Navbar.Brand>
-              </LinkContainer>
-            </Nav>
-            <Nav className="me-auto ">
-              <SearchBox/>
-            </Nav>
-              <Nav className="align-items-center gap-2">
-                <Link to="/cart" className="nav-link icon-pill-btn">
-                  <i className="fas fa-shopping-cart" /> Cart
+          <Navbar className="navbar-green" expand>
+            {/* Desktop: one row (brand | search | actions). Phones: brand + actions, search below. */}
+            <Container className="nav-inner">
+              <div className="nav-left">
+                <Button
+                  variant="dark"
+                  className="menu-btn"
+                  aria-label="Open categories"
+                  onClick={() => setSidebarIsOpen(!sidebarIsOpen)}
+                >
+                  <i className="fas fa-bars" />
+                </Button>
+                <LinkContainer to="/">
+                  <Navbar.Brand>
+                    <i className="fas fa-bolt brand-bolt" /> Bluesdare
+                  </Navbar.Brand>
+                </LinkContainer>
+              </div>
+              <div className="nav-search">
+                <SearchBox />
+              </div>
+              <Nav className="nav-actions">
+                <Link to="/cart" className="nav-link icon-pill-btn" aria-label="Cart">
+                  <i className="fas fa-shopping-cart" />
+                  <span className="d-none d-sm-inline">Cart</span>
                   {cart.cartItems.length > 0 && (
                     <Badge pill bg="danger">
                       {cart.cartItems.reduce((a, c) => a + c.quantity, 0)}
@@ -100,7 +97,16 @@ function App() {
                 </Link>
                 <NotificationBell />
                 {userInfo ? (
-                  <NavDropdown title={userInfo.name} id="basic-nav-dropdown " align="end" >
+                  <NavDropdown
+                    title={
+                      <span className="nav-user">
+                        <i className="fas fa-user-circle" />
+                        <span className="d-none d-md-inline nav-user-name">{userInfo.name}</span>
+                      </span>
+                    }
+                    id="basic-nav-dropdown"
+                    align="end"
+                  >
                     <LinkContainer to="/profile">
                       <NavDropdown.Item>User Profile</NavDropdown.Item>
                     </LinkContainer>
@@ -117,12 +123,21 @@ function App() {
                     </Link>
                   </NavDropdown>
                 ) : (
-                  <Link className="nav-link" to="/signin">
+                  <Link className="nav-link signin-link" to="/signin">
                     Sign In
                   </Link>
                 )}
                 {userInfo && userInfo.isAdmin && (
-                    <NavDropdown title="Admin" id="admin-nav-dropdown" align="end">
+                    <NavDropdown
+                      title={
+                        <span className="nav-user">
+                          <i className="fas fa-sliders-h" />
+                          <span className="d-none d-lg-inline">Admin</span>
+                        </span>
+                      }
+                      id="admin-nav-dropdown"
+                      align="end"
+                    >
                       <LinkContainer to="/admin/dashboard">
                         <NavDropdown.Item>Dashboard</NavDropdown.Item>
                       </LinkContainer>
@@ -145,37 +160,28 @@ function App() {
           </Navbar>
 
         </header>
+        {/* Dimmed backdrop behind the drawer; clicking it closes the drawer. */}
         <div
-          className={
-            sidebarIsOpen
-              ? "active-nav side-navbar d-flex justify-content-between flex-wrap flex-column"
-              : "side-navbar d-flex justify-content-between flex-wrap flex-row"
-          }
+          className={sidebarIsOpen ? "sidebar-backdrop show" : "sidebar-backdrop"}
+          onClick={() => setSidebarIsOpen(false)}
+          aria-hidden="true"
+        />
+        <aside
+          className={sidebarIsOpen ? "side-navbar active-nav" : "side-navbar"}
+          aria-label="Categories"
         >
-          <Nav className="flex-column text-white w-100 p-2">
-            <Nav.Item>
-              <div className="d-grid gap-2">
-              <Button
-                onClick={() => setSidebarIsOpen(false)}
-                variant="secondary"
-                size="lg"
-                // class=" "
-              >
-                Close &times;
-              </Button>
-              </div>
-            </Nav.Item>
-            <Nav.Item>
-              <strong
-                style={{
-                  fontSize: "25px",
-                  marginTop: "20px",
-                  display: "block",
-                }}
-              >
-                Categories
-              </strong>
-            </Nav.Item>
+          <div className="sidebar-head">
+            <span className="sidebar-title">Categories</span>
+            <button
+              type="button"
+              className="sidebar-close"
+              aria-label="Close categories"
+              onClick={() => setSidebarIsOpen(false)}
+            >
+              &times;
+            </button>
+          </div>
+          <Nav className="flex-column w-100 px-2 pb-3">
             {categories.map((category) => (
               <Nav.Item key={category}>
                 <LinkContainer
@@ -188,11 +194,10 @@ function App() {
                 </LinkContainer>
               </Nav.Item>
             ))}
-
           </Nav>
-        </div>
+        </aside>
         <main>
-          <Container className="mt-4">
+          <Container>
             <Routes>
               <Route path="/" element={<HomeScreen />} />;
               <Route path="/product/:id" element={<ProductScreen />} />;
@@ -217,7 +222,9 @@ function App() {
         </main>
         <FloatingCartBar />
         <footer>
-          <div className="text-center">All rights reserved</div>
+          <div className="text-center">
+            &copy; {new Date().getFullYear()} Bluesdare &middot; All rights reserved
+          </div>
         </footer>
       </div>
     </BrowserRouter>

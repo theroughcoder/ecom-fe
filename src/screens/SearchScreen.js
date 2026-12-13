@@ -141,7 +141,7 @@ const prices = [
         <title>Search Products</title>
       </Helmet>
       <Row>
-        <Col md={3}>
+        <Col md={3} className="search-filters">
           <h3>Department</h3>
           <div>
             <ul>
@@ -219,8 +219,8 @@ const prices = [
             <MessageBox variant="danger">{error}</MessageBox>
           ) : (
             <>
-              <Row className="justify-content-between mb-3">
-                <Col md={6}>
+              <Row className="search-toolbar justify-content-between align-items-center g-2 mb-3">
+                <Col xs={12} md={6}>
                   <div>
                     {countProducts === 0 ? 'No' : countProducts} Results
                     {query !== 'all' && ' : ' + query}
@@ -240,9 +240,10 @@ const prices = [
                     ) : null}
                   </div>
                 </Col>
-                <Col className="text-end">
+                <Col xs={12} md="auto" className="text-md-end">
                   Sort by{' '}
                   <select
+                    className="form-select form-select-sm d-inline-block w-auto"
                     value={order}
                     onChange={(e) => {
                       navigate(getFilterUrl({ order: e.target.value }));
@@ -259,9 +260,9 @@ const prices = [
                 <MessageBox>No Product Found</MessageBox>
               )}
 
-              <Row>
+              <Row xs={2} lg={3} className="product-grid g-3 mb-3">
                 {products?.map((product) => (
-                  <Col sm={6} lg={4} className="mb-3" key={product.id}>
+                  <Col key={product.id}>
                     <Product product={product}></Product>
                   </Col>
                 ))}
