@@ -1,71 +1,61 @@
-# Getting Started with Create React App
+# ecom-frontend (Bluesdare)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Storefront and admin UI for the ecom platform. Customers browse and search products, manage a cart,
+check out and pay, and follow their orders. Admins get a dashboard plus product, order and user
+management.
 
-## Available Scripts
+- React 18 (Create React App), React Router 6, React Bootstrap, axios
+- Responsive: 2 products per row on phones up to 5 on wide screens, a slide-over category drawer, and
+  filters you swipe sideways on phones
 
-In the project directory, you can run:
+## Getting started
 
-### `npm start`
+```bash
+npm install
+npm start        # http://localhost:3000, reloads on save
+npm run build    # production build in build/
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The backend services must be running. The easiest way is the local Docker stack.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Configuration
 
-### `npm test`
+The API base URLs come from `.env` (development) and `.env.production` (build):
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Variable | Service | Local default |
+|---|---|---|
+| `REACT_APP_PRODUCT_URL` | ecom-product-be | `http://localhost:8080` |
+| `REACT_APP_USER_URL` | ecom-user-be | `http://localhost:8081` |
+| `REACT_APP_ORDER_URL` | ecom-order-be | `http://localhost:8082` |
+| `REACT_APP_PAYMENT_URL` | ecom-payment-be | `http://localhost:8083` |
+| `REACT_APP_NOTIFICATION_URL` | ecom-notification-be | `http://localhost:8084` |
 
-### `npm run build`
+`REACT_APP_*` values are built into the JavaScript that ships to the browser, so anyone can read them.
+Only ever put public URLs in them, never keys or secrets.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+When the app runs through the stack's gateway (http://localhost:8000), the build leaves these empty
+and every call uses a relative `/api/...` path.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Screens
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Area | Routes |
+|---|---|
+| Shop | `/` (home, categories, featured products), `/search`, `/product/:id`, `/cart` |
+| Checkout | `/signin`, `/signup`, `/shipping`, `/payment`, `/placeorder`, `/order/:id` |
+| Account | `/profile`, `/orderhistory` |
+| Admin | `/admin/dashboard`, `/admin/products`, `/admin/orders`, `/admin/users`, `/admin/user/:id` |
 
-### `npm run eject`
+The login token is kept in the app's state (`userInfo.token`) and sent as `Authorization: Bearer <token>`.
+Payment happens inside an iframe served by ecom-payment-be, so this app never handles card details.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Styling
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Theme values (colours, radii, shadows) are CSS variables at the top of `src/App.css`. Breakpoints:
+992px (tablet) and 768px (phone), plus a small-phone tweak at 380px. Animations turn off when the
+user's system asks for reduced motion.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Known issues
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-# ecom-fe
+- **The admin menu doesn't show.** The app checks `userInfo.isAdmin`, but the user service's sign-in
+  response sends `role`, not `isAdmin`. See the ecom-user-be README.
+- The browser tab title is set per page with `react-helmet-async`. The default title is "Bluesdare".
